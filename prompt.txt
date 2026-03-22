@@ -1,0 +1,71 @@
+
+================================================================
+PROMPT LOG — AI Interviewer & Skill Assessment Platform
+================================================================
+Stores every user prompt provided across all sessions.
+Format: [SESSION] [DATE] Prompt text
+================================================================
+
+--- SESSION 1 (prior session — inferred from built artifacts) ---
+
+[S1-P1] Set up the project configuration and environment.
+Context: Built backend/app/core/config.py with Settings using pydantic-settings,
+all environment variables for DB, Redis, Kafka, Celery, Anthropic, Daily.co,
+Azure Speech, AWS, GCP, SendGrid, ATS integrations.
+
+[S1-P2] Set up structured logging with structlog.
+Context: Built backend/app/core/logging_config.py with JSON logging support
+and correlation IDs.
+
+[S1-P3] Set up async PostgreSQL database engine and session factory.
+Context: Built backend/app/core/database.py with SQLAlchemy async engine,
+AsyncSessionLocal, get_db_session dependency, DbSession type alias.
+
+[S1-P4] Set up Redis async client.
+Context: Built backend/app/core/redis_client.py.
+
+[S1-P5] Set up Kafka producer client.
+Context: Built backend/app/core/kafka_client.py.
+
+[S1-P6] Set up JWT security utilities (hash password, create/decode tokens).
+Context: Built backend/app/core/security.py with bcrypt, HS256 JWT,
+access token (15 min), refresh token (7 days), video room token.
+
+[S1-P7] Set up FastAPI dependency injection for auth (current user, RBAC roles).
+Context: Built backend/app/core/dependencies.py with get_current_user,
+require_roles factory, role type aliases (RequireCandidate, RequireRecruiter, etc.).
+
+[S1-P8] Define domain exceptions.
+Context: Built backend/app/core/exceptions.py with AppException hierarchy
+and domain-specific exceptions (InterviewSessionNotFoundException, etc.).
+
+[S1-P9] Create all SQLAlchemy ORM models.
+Context: Built:
+  - backend/app/models/base.py (Base, TimestampMixin, SoftDeleteMixin)
+  - backend/app/models/user.py (User)
+  - backend/app/models/candidate.py (Candidate)
+  - backend/app/models/job_position.py (JobPosition, SkillRequirement)
+  - backend/app/models/question.py (Question, QuestionEmbedding)
+  - backend/app/models/interview_session.py (InterviewSession)
+  - backend/app/models/answer.py (Answer)
+  - backend/app/models/assessment_score.py (AssessmentScore)
+  - backend/app/models/proctoring_event.py (ProctoringEvent)
+  - backend/app/models/__init__.py
+
+[S1-P10] Wire up FastAPI main application with Socket.IO, CORS, routers, lifespan.
+Context: Built backend/app/main.py with all 6 service router imports,
+global exception handlers, Socket.IO ASGI mounting, startup/shutdown lifecycle.
+
+[S1-P11] Set up docker-compose, Makefile, .env.example, .gitignore, requirements.txt,
+Dockerfile, and project-level infrastructure scaffolding.
+
+--- SESSION 2 (2026-03-22) ---
+
+[S2-P1] continue from where you struck
+
+[S2-P2] also create a prompt.txt file and store all the prompts which i am providing you.
+also store the previous prompts as well.
+
+================================================================
+END OF LOG
+================================================================
